@@ -53,8 +53,8 @@
 		var items = $$('.deckItem', deck), cur = 0, n = items.length;
 		var draw = function () {
 			items.forEach(function (it, i) {
-				var d = (i - cur + n) % n;
-				it.style.transform = 'translate(' + (-d * 16) + 'px,' + (d * -8) + 'px) rotate(' + (-d * 3) + 'deg) scale(' + (1 - d * .04) + ')';
+				var d = (i - cur + n) % n, e = Math.min(d, 2);
+				it.style.transform = 'translate(' + (-e * 14) + 'px,' + (e * -8) + 'px) rotate(' + (-e * 3) + 'deg) scale(' + (1 - e * .04) + ')';
 				it.style.zIndex = n - d; it.style.opacity = d > 2 ? 0 : 1 - d * .25; it.style.pointerEvents = d ? 'none' : 'auto';
 			});
 			$('#dCount').textContent = fa(cur + 1) + ' / ' + fa(n);

@@ -34,7 +34,7 @@ $fa = function ($n) { return number_format_i18n($n); };
 	<?php if ($live) : ?><div class="timer" data-end="<?php echo (int) $ts->getTimestamp(); ?>"><span>باقی‌مانده:</span><b data-u="s"></b>:<b data-u="m"></b>:<b data-u="h"></b></div><?php endif; ?>
 </section>
 
-<section>
+<section class="deckSec">
 	<div class="deck" id="deck">
 	<?php foreach ($sale as $p) : ?>
 		<div class="deckItem"><?php df_card($p); ?></div>
