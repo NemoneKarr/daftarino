@@ -104,3 +104,4 @@ main{overflow-x:clip}
 .list{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
 .sale{margin-inline:0;border-radius:28px}
 .bottom{width:calc(100% - 28px)}
+.search{min-width:0}.bar{max-width:100%}.ico{max-width:48px}
