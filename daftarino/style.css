@@ -96,3 +96,11 @@ footer{margin-top:36px}footer details{margin-bottom:6px}footer ul{list-style:non
 .content{margin-top:20px}.content ul.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;list-style:none}.content ul.products li{background:var(--card);border-radius:20px;padding:8px;border:1px solid var(--ln);font-size:13px}.content h2{font-size:16px}
 .content input,.content select,.content textarea{max-width:100%;padding:8px;border:1px solid var(--ln);border-radius:12px;background:var(--card);color:var(--tx)}.content table{width:100%;font-size:13px}
 @media(min-width:800px){.card{flex-basis:215px}.grid{grid-template-columns:repeat(4,1fr)}.slider .slide{min-height:360px;padding:50px}.slide h2{font-size:40px}.sale{border-radius:28px;margin-inline:0}.review{flex-basis:340px}.post{flex-basis:340px;height:250px}.content .single-product div.product{max-width:900px}.deck{max-width:360px}}
+/* fix horizontal scroll */
+html,body{overflow-x:hidden;max-width:100%}
+main,section,.wrap{min-width:0;max-width:100%}
+main{overflow-x:clip}
+.row,.thumbs{max-width:100%}
+.list{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+.sale{margin-inline:0;border-radius:28px}
+.bottom{width:calc(100% - 28px)}
