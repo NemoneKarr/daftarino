@@ -11,8 +11,8 @@ add_action('after_setup_theme', function () {
 
 add_action('wp_enqueue_scripts', function () {
 	wp_enqueue_style('vazir', 'https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css', array(), null);
-	wp_enqueue_style('daftarino', get_stylesheet_uri(), array(), '1.0.0');
-	wp_enqueue_script('daftarino', get_template_directory_uri() . '/assets/main.js', array(), '1.0.0', true);
+	wp_enqueue_style('daftarino', get_stylesheet_uri(), array(), '2.0.0');
+	wp_enqueue_script('daftarino', get_template_directory_uri() . '/assets/main.js', array(), '2.0.0', true);
 });
 
 require get_template_directory() . '/inc/customizer.php';
@@ -24,15 +24,22 @@ function df_products($args, $limit = 10) {
 	return wc_get_products($args + array('limit' => $limit, 'status' => 'publish', 'visibility' => 'catalog'));
 }
 
-function df_card($p) {
+function df_card($p, $cls = '') {
 	$off = '';
 	$reg = (float) $p->get_regular_price();
 	if ($p->is_on_sale() && $reg > 0) $off = round(100 - (float) $p->get_price() / $reg * 100) . '%';
-	echo '<article class="card">';
+	$cats = wc_get_product_category_list($p->get_id(), '|', '', '');
+	$cat = $cats ? wp_strip_all_tags(explode('|', $cats)[0]) : '';
+	$rate = (float) $p->get_average_rating();
+	echo '<article class="card ' . esc_attr($cls) . '">';
 	if ($off) echo '<span class="off">' . esc_html($off) . '</span>';
-	echo '<a href="' . esc_url($p->get_permalink()) . '">' . $p->get_image('woocommerce_thumbnail') . '<h3>' . esc_html($p->get_name()) . '</h3></a>';
+	echo '<a class="eye" href="' . esc_url($p->get_permalink()) . '" aria-label="مشاهده">👁</a>';
+	echo '<a class="pic" href="' . esc_url($p->get_permalink()) . '">' . $p->get_image('woocommerce_thumbnail') . '</a>';
+	if ($cat) echo '<span class="tag">' . esc_html($cat) . '</span>';
+	if ($rate) echo '<span class="rate">★ ' . esc_html(number_format_i18n($rate, 1)) . '</span>';
+	echo '<a href="' . esc_url($p->get_permalink()) . '"><h3>' . esc_html($p->get_name()) . '</h3></a>';
 	echo '<div class="foot"><span class="price">' . wp_kses_post($p->get_price_html()) . '</span>';
-	echo '<a class="add" aria-label="افزودن به سبد" href="' . esc_url($p->add_to_cart_url()) . '">+</a></div></article>';
+	echo '<a class="add" aria-label="افزودن به سبد" href="' . esc_url($p->add_to_cart_url()) . '">🛍</a></div></article>';
 }
 
 function df_row($products) {

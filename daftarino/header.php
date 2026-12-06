@@ -12,9 +12,9 @@
 	<div class="bar">
 		<button class="ico" id="menu" aria-label="منو">☰</button>
 		<form class="search" action="<?php echo esc_url(home_url('/')); ?>">
-			<span>🔍</span>
+			<span></span>
 			<input name="s" value="<?php echo esc_attr(get_search_query()); ?>" placeholder="جستجو در <?php echo esc_attr(get_bloginfo('name')); ?>">
-			<input type="hidden" name="post_type" value="product">
+			<input type="hidden" name="post_type" value="product"><span>🔍</span>
 		</form>
 		<button class="ico" id="theme" aria-label="حالت شب">☀️</button>
 	</div>
